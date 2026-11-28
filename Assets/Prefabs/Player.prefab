@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 4538545174650322025}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -158,8 +158,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2154729959884001215}
   serializedVersion: 5
-  m_Mass: 0.1
-  m_LinearDamping: 0
+  m_Mass: 0.3
+  m_LinearDamping: 1.55
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -191,10 +191,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   rigidbody: {fileID: 7930277387620767832}
   inputManager: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  speedCap: 10
+  waterDrag: 1.55
+  airDrag: 0
   swimSpeed: 5
-  maxSwimSpeed: 8
+  maxSwimSpeed: 13
   isInWater: 0
-  jumpForce: 1000
+  jumpForce: 7
   jumpCoolDownTime: 1
   cameraSmoothing: 30
   sensX: 0.1
@@ -223,8 +226,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4358653273946714056}
   - component: {fileID: 3746297151814350453}
-  - component: {fileID: 8663477148359113712}
   - component: {fileID: 7215249431825806798}
+  - component: {fileID: 165810917313435731}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -241,7 +244,7 @@ Transform:
   m_GameObject: {fileID: 4853068970749005015}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.787}
+  m_LocalPosition: {x: 0, y: 0, z: 0.366}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -298,14 +301,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &8663477148359113712
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4853068970749005015}
-  m_Enabled: 1
 --- !u!114 &7215249431825806798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,3 +345,17 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &165810917313435731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853068970749005015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}

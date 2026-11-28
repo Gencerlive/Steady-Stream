@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PauseMenuManager : MonoBehaviour
 {
     [Header("Components")]
+    [SerializeField] private SettingsManager settingsManager;
     private PlayerMovement playerMovement;
 
     [Header("Input")]
@@ -30,7 +31,11 @@ public class PauseMenuManager : MonoBehaviour
     {
         if (menuKey.WasPressedThisFrame())
         {
-            if (!menuOn)
+            if (settingsManager.screenOn)
+            {
+                settingsManager.CloseSettings(); 
+            }
+            else if (!menuOn)
             {
                 PauseGame();
             }
