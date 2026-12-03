@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class WaterCheckHandler : MonoBehaviour
 {
+    private List<GameObject> currentlyInWater = new List<GameObject>();
+
     [Header("Components")]
     [SerializeField] private PlayerMovement playerMovement;
     private Rigidbody rigidbody;
@@ -22,6 +25,8 @@ public class WaterCheckHandler : MonoBehaviour
     {
         if (other.gameObject.layer == waterLayer)
         {
+            currentlyInWater.Add(other.gameObject);
+
             playerMovement.isInWater = true;
 
             rigidbody.useGravity = false;
@@ -30,13 +35,18 @@ public class WaterCheckHandler : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        Debug.Log(other.name);
+        currentlyInWater.Remove(other.gameObject);
 
-        if (other.gameObject.layer == waterLayer)
+        if (other.gameObject.layer == waterLayer && currentlyInWater.Count == 0)
         {
-            playerMovement.isInWater = false;
-
-            rigidbody.useGravity = true;
+            OutOfWater();
         }
+    }
+
+    private void OutOfWater()
+    {
+        playerMovement.isInWater = false;
+
+        rigidbody.useGravity = true;
     }
 }

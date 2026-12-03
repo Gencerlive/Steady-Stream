@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2014375490595050489}
   - component: {fileID: 436752800674343888}
   - component: {fileID: 8329948685571929327}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Plank
   m_TagString: Moveable
   m_Icon: {fileID: 0}

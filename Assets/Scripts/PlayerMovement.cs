@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Components")]
     public Rigidbody rigidbody;
+    public PlayerManager playerManager;
+    public PauseMenuManager pauseMenuManager;
 
     [Header("Input")]
     [SerializeField] private InputActionAsset inputManager;
@@ -14,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     private InputAction directionalKeys;
     private InputAction cameraInput;
     private InputAction jumpInput;
+    private InputAction fastSwimInput;
 
     [Header("Control Variables")]
     [SerializeField] private float speedCap;
@@ -23,7 +26,9 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Swimming Variables")]
     [SerializeField] private float swimSpeed;
-    [SerializeField] private float maxSwimSpeed;
+    [SerializeField] private float baseMaxSwimSpeed;
+
+    [SerializeField] private float fastSwimSpeedMultiplier;
 
     [HideInInspector] public bool isInWater;
 
@@ -50,17 +55,17 @@ public class PlayerMovement : MonoBehaviour
         directionalKeys = inputManager.FindAction("Move");
         cameraInput = inputManager.FindAction("Look");
         jumpInput = inputManager.FindAction("Jump");
-
+        fastSwimInput = inputManager.FindAction("Sprint");
     }
 
     private void Update()
     {
+        SpeedControl();
+        DragControl();
+
         if (preventMovement) return;
 
         CameraMovement();
-
-        SpeedControl();
-        DragControl();
 
         if (isInWater)
         {
@@ -99,6 +104,10 @@ public class PlayerMovement : MonoBehaviour
 
         if (isInWater && !jumpCoolingDown)
         {
+            float maxSwimSpeed = fastSwimInput.IsPressed() ? baseMaxSwimSpeed * fastSwimSpeedMultiplier : baseMaxSwimSpeed;
+
+            //Debug.Log(flatVel.magnitude + " > " + maxSwimSpeed);
+
             if (flatVel.magnitude > maxSwimSpeed)
             {
                 flatVel = flatVel.normalized * maxSwimSpeed;
@@ -142,8 +151,29 @@ public class PlayerMovement : MonoBehaviour
         jumpCoolingDown = false;
     }
 
-    public void PreventMovement(bool toggle)
+
+    public void TryToReenableMovement()
     {
-        preventMovement = toggle;
+        if (
+            !playerManager.concussed &&
+            !pauseMenuManager.menuOn
+            )
+        {
+            preventMovement = false;
+        }
+    }
+
+    public void PreventMovement()
+    {
+        preventMovement = true;
+    }
+
+    public void KeepCameraRotation()
+    {
+        //Debug.Log(transform.eulerAngles);
+
+        currentCamYRotation = transform.eulerAngles.y;
+
+        wantedCamYRotation = transform.eulerAngles.y;
     }
 }

@@ -15,7 +15,7 @@ public class PauseMenuManager : MonoBehaviour
     [Header("GameObject")]
     [SerializeField] private GameObject pauseMenu;
 
-    private bool menuOn;
+    [HideInInspector] public bool menuOn;
 
     private void Start()
     {
@@ -52,7 +52,7 @@ public class PauseMenuManager : MonoBehaviour
 
         pauseMenu.SetActive(false);
 
-        playerMovement.PreventMovement(false);
+        playerMovement.TryToReenableMovement();
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -65,7 +65,7 @@ public class PauseMenuManager : MonoBehaviour
         pauseMenu.SetActive(true);
 
         pauseMenu.SetActive(menuOn);
-        playerMovement.PreventMovement(true);
+        playerMovement.PreventMovement();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
