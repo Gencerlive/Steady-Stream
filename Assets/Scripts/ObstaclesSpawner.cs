@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ObstocalesSpawner : MonoBehaviour
+public class ObstaclesSpawner : MonoBehaviour
 {
     [Header("Lists")]
     [SerializeField] private List<GameObject> spawnableObjects = new List<GameObject>();
