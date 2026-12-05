@@ -67,8 +67,8 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Tolerance: 0.0001
-    - _WaveStrength: 0.3
-    - _Wave_Speed: 0.3
+    - _WaveStrength: 0.93
+    - _Wave_Speed: 0.65
     - _Waves_Frequency: 0
     - _smoothness: 0.7
     m_Colors:
